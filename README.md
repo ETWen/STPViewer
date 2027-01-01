@@ -88,6 +88,20 @@ dotnet build STPViewer.sln
 
 ---
 
+### Optional Windows Explorer integration
+
+The regular viewer makes no registry changes. To build the optional integration on Windows x64, use the .NET 8 SDK and 64-bit PowerShell. Keep the published folder in a stable location. Previews require the x64 .NET 8 Desktop Runtime.
+
+```powershell
+dotnet publish tools/Explorer -c Release --no-self-contained -o publish/Explorer
+.\publish\Explorer\Explorer.ps1 Install -OpenWith
+.\publish\Explorer\Explorer.ps1 Install -Thumbnails
+# Run before moving or deleting the folder. Either option can also be removed alone.
+.\publish\Explorer\Explorer.ps1 Remove -OpenWith -Thumbnails
+```
+
+Run only the commands you want. `-OpenWith` adds STPViewer to **Open with** and **Default apps** for `.stp`, `.step` and `.stl` for the current user. Choose your default in Windows. `-Thumbnails` enables model previews in large icon views and declines to replace another provider. Windows may reuse cached thumbnails. Large or unsupported models fall back to file icons. [Limits and verification](tools/Explorer/README.md).
+
 ## 🚀 Quick Start
 
 ```bash

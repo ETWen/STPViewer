@@ -88,6 +88,20 @@ dotnet build STPViewer.sln
 
 ---
 
+### 選用的 Windows 檔案總管整合
+
+一般版不會修改登錄。在 Windows x64 上使用 .NET 8 SDK 與 64 位元 PowerShell 發佈選用元件，請將發佈資料夾保留在固定位置。縮圖需要 x64 版 .NET 8 桌面執行階段。
+
+```powershell
+dotnet publish tools/Explorer -c Release --no-self-contained -o publish/Explorer
+.\publish\Explorer\Explorer.ps1 Install -OpenWith
+.\publish\Explorer\Explorer.ps1 Install -Thumbnails
+# 移動或刪除資料夾前執行。也可以個別移除。
+.\publish\Explorer\Explorer.ps1 Remove -OpenWith -Thumbnails
+```
+
+依需求執行對應指令。`-OpenWith` 在目前使用者的「開啟檔案」和「預設應用程式」中列出 STPViewer，支援 `.stp`、`.step` 及 `.stl`。預設程式由你在 Windows 中選擇。`-Thumbnails` 在大圖示檢視中顯示模型縮圖，遇到其他縮圖提供者時會停止註冊。Windows 可能沿用快取。過大或不支援的模型會顯示檔案圖示。[限制與驗證方式](tools/Explorer/README.md)。
+
 ## 🚀 快速開始
 
 ```bash
